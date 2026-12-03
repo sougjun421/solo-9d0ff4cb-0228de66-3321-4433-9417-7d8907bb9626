@@ -1,0 +1,6 @@
+.pylibs/
+__pycache__/
+*.pyc
+.data/
+data/
+.pytest_cache/

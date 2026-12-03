@@ -1,0 +1,20 @@
+services:
+  assetsvc:
+    build: .
+    image: asset-lock-service:local
+    ports:
+      - "8000:8000"
+    environment:
+      ASSET_DATA_DIR: /data
+      # How long a lock left behind by a restart stays reserved for its
+      # original holder before it is released to everyone.
+      ASSET_RECLAIM_WINDOW_SECONDS: ${ASSET_RECLAIM_WINDOW_SECONDS:-300}
+      # How often the service releases locks whose reclaim window has lapsed.
+      ASSET_SWEEP_INTERVAL_SECONDS: ${ASSET_SWEEP_INTERVAL_SECONDS:-2}
+      ASSET_MAX_UPLOAD_BYTES: ${ASSET_MAX_UPLOAD_BYTES:-1073741824}
+    volumes:
+      - asset-data:/data
+    restart: unless-stopped
+
+volumes:
+  asset-data:
